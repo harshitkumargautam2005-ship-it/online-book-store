@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest - Online Book Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="login-page" id="loginPage">
+    <div class="login-card">
+      <div class="login-logo">📚</div>
+      <h1>Welcome to <span>BookNest</span></h1>
+      <p class="login-subtitle">Login to explore your favourite books</p>
+
+      <form id="loginForm">
+        <label for="loginName">Your Name</label>
+        <input
+          type="text"
+          id="loginName"
+          placeholder="Enter your name"
+          minlength="2"
+          required
+        >
+
+        <label for="loginMobile">Mobile Number</label>
+        <input
+          type="tel"
+          id="loginMobile"
+          placeholder="Enter 10-digit mobile number"
+          pattern="[6-9][0-9]{9}"
+          maxlength="10"
+          required
+        >
+
+        <button type="button" id="sendOtpBtn" class="primary-btn full-btn">
+          Send OTP
+        </button>
+
+        <div id="otpArea" class="hidden">
+          <label for="loginOtp">Enter OTP</label>
+          <input
+            type="text"
+            id="loginOtp"
+            placeholder="Enter 6-digit OTP"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+          >
+
+          <p id="otpMessage" class="otp-message"></p>
+
+          <button type="submit" class="primary-btn full-btn">
+            Verify OTP & Login
+          </button>
+        </div>
+      </form>
+
+      <p class="login-note">Your reading journey starts here!</p>
+    </div>
+  </section>
+
+  <div id="appContent" class="hidden">
+
+    <header class="header">
+      <a href="#home" class="logo">📚 BookNest</a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#books">Books</a>
+        <a href="#about">About</a>
+        <button id="themeBtn" class="nav-btn">🌙 Dark Mode</button>
+        <button id="cartBtn" class="nav-btn">🛒 Cart (<span id="cartCount">0</span>)</button>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div>
+        <p class="tag">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>Find Your Next<br><span>Favourite Book</span></h1>
+        <p>Explore books that inspire, teach and entertain you.</p>
+        <a href="#books" class="primary-btn">Explore Books</a>
+      </div>
+      <div class="hero-icon">📚</div>
+    </section>
+
+    <main class="container" id="books">
+      <div class="section-heading">
+        <div>
+          <h2>Our Book Collection</h2>
+          <p>Choose from our collection of 30 books.</p>
+        </div>
+        <input type="search" id="searchInput" placeholder="Search title or author...">
+      </div>
+
+      <div class="categories" id="categoryButtons">
+        <button class="category active" data-category="All">All Books</button>
+        <button class="category" data-category="Coding">Coding</button>
+        <button class="category" data-category="Management">Management</button>
+        <button class="category" data-category="Story">Story</button>
+        <button class="category" data-category="Education">Education</button>
+        <button class="category" data-category="Self Help">Self Help</button>
+        <button class="category" data-category="Biography">Biography</button>
+      </div>
+
+      <p id="resultCount" class="result-count"></p>
+      <div class="book-grid" id="bookGrid"></div>
+
+      <section class="cart-section" id="cartSection">
+        <div class="section-heading">
+          <div>
+            <h2>🛒 Your Shopping Cart</h2>
+            <p>Review your selected books here.</p>
+          </div>
+          <button id="closeCartBtn" class="secondary-btn">Hide Cart</button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+          <strong>Total: ₹<span id="cartTotal">0</span></strong>
+          <button id="checkoutBtn" class="primary-btn">Proceed to Checkout</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="about" id="about">
+      <h2>About BookNest</h2>
+      <p>BookNest is an online book store project where users can explore books, search by title or author, select categories, add books to their cart, and place a demo order.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 BookNest | Online Book Store Project</p>
+    </footer>
+
+    <!-- Checkout Form -->
+    <div class="modal hidden" id="checkoutModal">
+      <div class="modal-card">
+        <button id="closeCheckout" class="close-btn" type="button">✕</button>
+        <h2>Checkout Details</h2>
+        <p>Please enter your delivery details.</p>
+
+        <form id="checkoutForm">
+          <label for="customerName">Full Name</label>
+          <input id="customerName" name="customerName" type="text"
+                 placeholder="Enter your full name" required>
+
+          <label for="customerMobile">Mobile Number</label>
+          <input id="customerMobile" name="customerMobile" type="tel"
+                 placeholder="10-digit mobile number"
+                 pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+          <label for="customerEmail">Email Address</label>
+          <input id="customerEmail" name="customerEmail" type="email"
+                 placeholder="Enter your email" required>
+
+          <label for="customerAddress">Full Address</label>
+          <textarea id="customerAddress" name="customerAddress"
+                    placeholder="House number, street, city and state"
+                    required></textarea>
+
+          <label for="customerPincode">PIN Code</label>
+          <input id="customerPincode" name="customerPincode" type="text"
+                 placeholder="6-digit PIN code"
+                 pattern="[0-9]{6}" maxlength="6" required>
+
+          <label for="transportMode">Mode of Transport</label>
+          <select id="transportMode" name="transportMode" required>
+            <option value="">Select delivery method</option>
+            <option value="Standard Delivery">Standard Delivery</option>
+            <option value="Express Delivery">Express Delivery</option>
+          </select>
+
+          <label for="paymentMode">Mode of Payment</label>
+          <select id="paymentMode" name="paymentMode" required>
+            <option value="">Select payment method</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI Demo">UPI (Demo)</option>
+            <option value="Card Demo">Card (Demo)</option>
+          </select>
+
+          <p class="checkout-total">
+            Order Total: ₹<span id="checkoutTotal">0</span>
+          </p>
+
+          <button type="submit" class="primary-btn full-btn">Place Order</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Order Success -->
+    <div class="modal hidden" id="successModal">
+      <div class="modal-card success-card">
+        <div class="success-icon">✅</div>
+        <h2>Order Placed!</h2>
+        <p id="successMessage"></p>
+        <button id="finishBtn" class="primary-btn">Continue Shopping</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
